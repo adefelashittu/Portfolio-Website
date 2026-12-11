@@ -1,39 +1,29 @@
+# Personal Portfolio Website (V1)
 
-# 💼 Personal Portfolio Website
+A simple, responsive personal website built with plain HTML and CSS. It has four pages: Home, Projects, Resume and Contact.
 
-This is a simple and responsive personal portfolio website built using HTML and CSS. It includes sections like Home, Portfolio, Resume, and Contact. It's perfect for showcasing your projects, resume, and personal information.
+> My current portfolio is at **[adefela-portfolio.netlify.app](https://adefela-portfolio.netlify.app)**. This repository is the first version.
 
----
+## Pages
 
-## 🔧 Features
+- **Home:** who I am and what I'm working on now
+- **Projects:** [Recon Scan](https://github.com/Adefela69/Recon-Scan), the [Malware Behaviour Simulation](https://github.com/Adefela69/Malware-Simulation-Project) and my CyberLab home lab
+- **Resume:** experience at a glance, plus a PDF download
+- **Contact:** email, LinkedIn and GitHub
 
-- Responsive and modern design
-- Navigation bar across all pages
-- Portfolio showcase page
-- Contact Page
-- Resume PDF download/view section
+## Run it locally
 
----
+```bash
+git clone https://github.com/Adefela69/Portfolio-Website-V1.git
+cd Portfolio-Website-V1
+```
 
-## 🛠️ Technologies Used
+Then open `index.html` in your browser. There's no build step and nothing to install.
 
-- HTML5
-- CSS3
+## Built with
 
----
+HTML5 and CSS3 (no frameworks)
 
-## 🚀 How to Run This Project
+## License
 
-1. **Download or Clone the Repository**:
-    ```bash
-    git clone https://github.com/your-username/portfolio-website.git
-    ```
-
-2. **Open `Index.html` in your browser** to get started.
-
-
----
-
-## 📄 License
-
-This project is open source and free to use.
+MIT. See [LICENSE](LICENSE).

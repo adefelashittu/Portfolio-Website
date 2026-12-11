@@ -159,6 +159,106 @@ body {
   background-color: #0bb;
 }
 
+.btn-outline {
+  background-color: transparent;
+  color: #0ef;
+  border: 2px solid #0ef;
+}
+
+.btn-outline:hover {
+  background-color: #0ef;
+  color: #0d1117;
+}
+
+.tagline {
+  color: #a2bffc !important;
+  font-weight: 600;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 1.5rem;
+}
+
+.center {
+  text-align: center;
+}
+
+/* Project cards */
+
+.project-list {
+  list-style: none;
+  padding: 0;
+  margin: 2rem 0 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.25rem;
+  text-align: left;
+}
+
+.project-card {
+  background: #161b22;
+  border: 1px solid #30363d;
+  border-radius: 8px;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.project-card h3 {
+  margin: 0 0 0.25rem;
+  color: #0ef;
+}
+
+.hero-content .project-card p {
+  font-size: 1rem;
+  margin: 0 0 0.75rem;
+}
+
+.hero-content .project-card .project-tech {
+  font-size: 0.85rem;
+  color: #8b949e;
+}
+
+.github-btn {
+  margin-top: auto;
+  align-self: flex-start;
+  color: #0ef;
+  font-weight: 700;
+  text-decoration: none;
+  border: 1px solid #0ef;
+  border-radius: 6px;
+  padding: 0.35rem 0.8rem;
+}
+
+.github-btn:hover {
+  background-color: #0ef;
+  color: #0d1117;
+}
+
+.contact ul li a {
+  color: #0ef;
+  font-weight: 600;
+}
+
+/* Resume list */
+
+.resume-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.5rem;
+}
+
+.resume-list li {
+  background: #161b22;
+  margin-bottom: 0.75rem;
+  padding: 0.8rem 1rem;
+  border-radius: 6px;
+}
+
 /* Footer */
 
 footer {
