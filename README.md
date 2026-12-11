@@ -1,15 +1,18 @@
 # Personal Portfolio Website (V1)
 
-A simple, responsive personal website built with plain HTML and CSS. It has four pages: Home, Projects, Resume and Contact.
+My personal website: a fast, responsive single page built with plain HTML and CSS. It follows your system's light or dark mode and works on phones.
 
-> My current portfolio is at **[adefela-portfolio.netlify.app](https://adefela-portfolio.netlify.app)**. This repository is the first version.
+> My live portfolio is at **[adefela-portfolio.netlify.app](https://adefela-portfolio.netlify.app)**.
 
-## Pages
+## What's on it
 
-- **Home:** who I am and what I'm working on now
+- **About:** who I am and how my security background shapes what I build
+- **Experience:** Co-founder & CTO at Yarnin, Project Head at Celebration Cooperative Society, Head of Design & IT for Ini Oluwa, and earlier roles
 - **Projects:** [Recon Scan](https://github.com/Adefela69/Recon-Scan), the [Malware Behaviour Simulation](https://github.com/Adefela69/Malware-Simulation-Project) and my CyberLab home lab
-- **Resume:** experience at a glance, plus a PDF download
-- **Contact:** email, LinkedIn and GitHub
+- **Skills, education and certifications**
+- **Contact:** email, LinkedIn, GitHub and a resume PDF download
+
+The old `portfolio.html`, `resume.html` and `contact.html` addresses redirect to the matching section, so existing links keep working.
 
 ## Run it locally
 
@@ -22,7 +25,7 @@ Then open `index.html` in your browser. There's no build step and nothing to ins
 
 ## Built with
 
-HTML5 and CSS3 (no frameworks)
+HTML5 and CSS3, with no frameworks, web fonts or JavaScript.
 
 ## License
 
