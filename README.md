@@ -8,7 +8,7 @@ My personal website: a fast, responsive single page built with plain HTML and CS
 
 - **About:** who I am and how my security background shapes what I build
 - **Experience:** Co-founder & CTO at Yarnin, Project Head at Celebration Cooperative Society, Head of Design & IT for Ini Oluwa, and earlier roles
-- **Projects:** [Recon Scan](https://github.com/Adefela69/Recon-Scan), the [Malware Behaviour Simulation](https://github.com/Adefela69/Malware-Simulation-Project) and my CyberLab home lab
+- **Projects:** [Recon Scan](https://github.com/adefelashittu/Recon-Scan), the [Malware Behaviour Simulation](https://github.com/adefelashittu/Malware-Simulation-Project) and my CyberLab home lab
 - **Skills, education and certifications**
 - **Contact:** email, LinkedIn, GitHub and a resume PDF download
 
@@ -17,7 +17,7 @@ The old `portfolio.html`, `resume.html` and `contact.html` addresses redirect to
 ## Run it locally
 
 ```bash
-git clone https://github.com/Adefela69/Portfolio-Website-V1.git
+git clone https://github.com/adefelashittu/Portfolio-Website-V1.git
 cd Portfolio-Website-V1
 ```
 
