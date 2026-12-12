@@ -1,32 +1,24 @@
-# Personal Portfolio Website (V1)
+# adefela-portfolio
 
-My personal website: a fast, responsive single page built with plain HTML and CSS. It follows your system's light or dark mode and works on phones.
+Personal site of Adefela Shittu. A static site with no dependencies: Node builds HTML from JSON content.
 
-> My live portfolio is at **[adefela-portfolio.netlify.app](https://adefela-portfolio.netlify.app)**.
+## Edit
+- Words, roles, skills and certifications: `content/site.json`
+- Case studies: `content/work/<slug>.json` (`group` is `product` or `lab`)
+- Design: `src/styles.css`; behaviour: `src/main.js`
+- Files copied as-is (CV PDF, favicon, share image, redirects): `static/`
 
-## What's on it
+## Run
+    node build.mjs        # builds dist/ and fails if any internal link is broken
+    node serve.mjs        # preview at http://127.0.0.1:4173
+    node tools/check.mjs  # with serve running: overflow at 320px, reduced motion, one h1 per page
 
-- **About:** who I am and how my security background shapes what I build
-- **Experience:** Co-founder & CTO at Yarnin, Project Head at Celebration Cooperative Society, Head of Design & IT for Ini Oluwa, and earlier roles
-- **Projects:** [Recon Scan](https://github.com/adefelashittu/Recon-Scan), the [Malware Behaviour Simulation](https://github.com/adefelashittu/Malware-Simulation-Project) and my CyberLab home lab
-- **Skills, education and certifications**
-- **Contact:** email, LinkedIn, GitHub and a resume PDF download
+Requires Node 22 or later.
 
-The old `portfolio.html`, `resume.html` and `contact.html` addresses redirect to the matching section, so existing links keep working.
+## Deploy (Netlify)
+`netlify.toml` sets the build command (`node build.mjs`), the publish folder (`dist`) and the security headers.
+Push to the connected repo and Netlify builds it. To deploy by hand, drag `dist/` into Netlify's deploy page.
 
-## Run it locally
-
-```bash
-git clone https://github.com/adefelashittu/Portfolio-Website-V1.git
-cd Portfolio-Website-V1
-```
-
-Then open `index.html` in your browser. There's no build step and nothing to install.
-
-## Built with
-
-HTML5 and CSS3, with no frameworks, web fonts or JavaScript.
-
-## License
-
-MIT. See [LICENSE](LICENSE).
+## Screenshots to add
+Each case study's `evidence` list has `placeholder` items. Each one names the screenshot it needs.
+To add a screenshot, put the image in `static/img/` and replace that placeholder with your own entry.

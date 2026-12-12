@@ -1,0 +1,106 @@
+{
+  "slug": "ini-oluwa",
+  "order": 3,
+  "group": "product",
+  "title": "Ini Oluwa",
+  "tagline": "Complete digital operations for an independent artist",
+  "role": "Head of Design & IT",
+  "org": "Fine artist, selling worldwide from Nigeria",
+  "period": "Nov 2026 – Present",
+  "summary": "I run everything digital for a fine artist who sells internationally from Nigeria: the artist's website, the online shop, the checkout, the domains and the deployments.",
+  "stack": [
+    "Website design and development",
+    "E-commerce",
+    "Online checkout",
+    "Domains and DNS",
+    "Vercel",
+    "GitHub"
+  ],
+  "links": [
+    {
+      "label": "Visit iaminioluwa.site",
+      "href": "https://iaminioluwa.site"
+    },
+    {
+      "label": "Visit helloini.com",
+      "href": "https://helloini.com"
+    }
+  ],
+  "diagram": {
+    "title": "What I run, end to end",
+    "kind": "rail",
+    "nodes": [
+      {
+        "label": "Domains",
+        "note": "Registration and renewals"
+      },
+      {
+        "label": "DNS",
+        "note": "Records and routing"
+      },
+      {
+        "label": "Code",
+        "note": "GitHub repositories"
+      },
+      {
+        "label": "Deploy",
+        "note": "Vercel",
+        "tone": "accent"
+      },
+      {
+        "label": "Sites",
+        "note": "iaminioluwa.site and helloini.com"
+      },
+      {
+        "label": "Checkout",
+        "note": "Buyers pay on the site"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "h": "The brief",
+      "p": [
+        "The artist wants to focus on painting. My job is to make sure everything digital simply works: collectors can see the work, buy it and pay, from anywhere in the world."
+      ]
+    },
+    {
+      "h": "What I'm responsible for",
+      "list": [
+        "iaminioluwa.site: the artist's own website, with works, statement, biography, exhibitions and CV.",
+        "helloini.com: the shop for originals and signed prints, now being redesigned with self-checkout so buyers can pay directly on the site.",
+        "Domain management and DNS configuration.",
+        "Code in GitHub and deployment on Vercel, plus ongoing maintenance.",
+        "Design of an artist-merchandise line, and sourcing print-on-demand partners for buyers abroad."
+      ]
+    },
+    {
+      "h": "Why it matters",
+      "p": [
+        "This role is complete digital operations rather than a single coding task. When something breaks, a renewal is due or a buyer can't pay, it's mine to fix."
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "type": "image",
+      "src": "/img/iaminioluwa.jpg",
+      "width": 1440,
+      "height": 738,
+      "alt": "iaminioluwa.site homepage: 'Painting the complexities of being human', beside one of the artist's works",
+      "caption": "iaminioluwa.site, the artist's personal website. Artwork © Ini Oluwa. Live site, captured 12 December 2026."
+    },
+    {
+      "type": "image",
+      "src": "/img/helloini.jpg",
+      "width": 1440,
+      "height": 738,
+      "alt": "helloini.com homepage: the Ini Oluwa atelier, with links to the catalogue and commissions beside a framed work",
+      "caption": "helloini.com, the shop and catalogue. Artwork © Ini Oluwa. Live site, captured 12 December 2026."
+    }
+  ],
+  "lessons": [
+    "Owning operations means thinking about renewals, DNS and payments, not just pages.",
+    "Selling internationally from Nigeria brings real constraints, like shipping costs, that shape the technical choices."
+  ]
+}

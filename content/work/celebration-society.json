@@ -1,0 +1,109 @@
+{
+  "slug": "celebration-society",
+  "order": 2,
+  "group": "product",
+  "title": "Celebration Cooperative Society",
+  "tagline": "Turning a cooperative's rules into software",
+  "role": "Project Head",
+  "org": "Celebration Global Services Ltd",
+  "period": "Aug 2026 – Present",
+  "summary": "A savings and lending cooperative in Nigeria. I lead the development of its web platform and mobile app, where members make weekly contributions, upload receipts, track balances and apply for loans.",
+  "stack": [
+    "Web platform",
+    "Mobile app",
+    "Role-based access",
+    "Financial workflows",
+    "Approval rules"
+  ],
+  "links": [
+    {
+      "label": "Visit celebrationsociety.com.ng",
+      "href": "https://celebrationsociety.com.ng"
+    }
+  ],
+  "diagram": {
+    "title": "A payment, from member to approval",
+    "kind": "branch",
+    "nodes": [
+      {
+        "label": "Member",
+        "note": "Pays the weekly contribution, uploads the receipt"
+      },
+      {
+        "label": "Officer review",
+        "note": "An officer checks the receipt",
+        "tone": "accent"
+      },
+      {
+        "label": "Balance updated",
+        "note": "The member sees it in the app"
+      },
+      {
+        "label": "Self-approval",
+        "note": "Blocked: no officer approves their own payment or loan",
+        "tone": "blocked"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "h": "The problem",
+      "p": [
+        "A cooperative runs on trust and on rules: who pays what, who may borrow, and who approves it. On paper, those rules depend on everyone following them. Moving the cooperative online means the software has to enforce them."
+      ]
+    },
+    {
+      "h": "What I'm leading",
+      "p": [
+        "Since August 2026 I've led the project to give members a web platform and a mobile app."
+      ],
+      "list": [
+        "Weekly contributions paid into savings accounts in each member's name.",
+        "Receipt uploads, so every payment has evidence attached.",
+        "Account balances members can check at any time.",
+        "Loan applications on the cooperative's published terms.",
+        "Interacting with the cooperative digitally, instead of on paper."
+      ]
+    },
+    {
+      "h": "Governance as technical controls",
+      "p": [
+        "The most important part of the work is translating the cooperative's governance into the system itself. Officers have roles and permissions, and the rules are built into the workflows rather than left to memory.",
+        "For example, an officer must never be able to approve their own payment or loan. Building that rule into the system means it holds even when nobody is checking."
+      ],
+      "list": [
+        "Role-based access and permissions for members and officers.",
+        "Financial workflow design for contributions, receipts and loans.",
+        "Separation of duties in every approval.",
+        "Technical project leadership and system design."
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "type": "image",
+      "src": "/img/celebration-home.jpg",
+      "width": 1440,
+      "height": 738,
+      "alt": "Celebration Cooperative Society homepage: 'Save every week. Borrow when it counts.'",
+      "caption": "The public website. Live site, captured 12 December 2026."
+    },
+    {
+      "type": "image",
+      "src": "/img/celebration-governance.jpg",
+      "width": 1440,
+      "height": 738,
+      "alt": "Governance section: no officer approves their own payment or loan, each officer can do only what their role requires, every officer action is recorded for audit",
+      "caption": "The governance rules the platform enforces, as members see them on the site. Live site, captured 12 December 2026."
+    },
+    {
+      "type": "placeholder",
+      "label": "Screenshot: the member app's account view",
+      "needed": "A screenshot of the app with test data, no real member details"
+    }
+  ],
+  "lessons": [
+    "Business rules are requirements: if the software doesn't enforce them, they will eventually be broken.",
+    "Separation of duties is a security control that non-technical people understand immediately."
+  ]
+}
