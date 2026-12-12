@@ -1,0 +1,111 @@
+{
+  "slug": "yarnin",
+  "order": 1,
+  "group": "product",
+  "title": "Yarnin",
+  "tagline": "Trust infrastructure for a consent-based voice marketplace",
+  "role": "Co-founder & CTO, sole engineer",
+  "org": "GuthPoint Canada Inc.",
+  "period": "Nov 2026 – Present",
+  "summary": "A bilingual Canadian marketplace where people register their voices, set the terms for their use and get paid per licence. I designed, built and operate the platform on my own.",
+  "stack": [
+    "Full-stack web application",
+    "Audio watermarking",
+    "Voice fingerprinting",
+    "Identity verification",
+    "Signed records",
+    "Public log"
+  ],
+  "links": [
+    {
+      "label": "Visit yarnin.ca",
+      "href": "https://yarnin.ca"
+    }
+  ],
+  "diagram": {
+    "title": "How a voice goes on the record",
+    "kind": "rail",
+    "nodes": [
+      {
+        "label": "Register",
+        "note": "Consent form and five short scripts"
+      },
+      {
+        "label": "Verify",
+        "note": "Identity check on both sides"
+      },
+      {
+        "label": "Protect",
+        "note": "Watermark and fingerprint",
+        "tone": "accent"
+      },
+      {
+        "label": "Record",
+        "note": "Signed consent record"
+      },
+      {
+        "label": "Publish",
+        "note": "Entry in the public log"
+      },
+      {
+        "label": "License",
+        "note": "Paid per licence; Rights-Check for AI"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "h": "The problem",
+      "p": [
+        "AI can now copy a voice from a few minutes of audio. For narrators, actors and podcasters, that turns their voice into something that can be used without asking. Buyers who want to use a voice properly have no simple way to prove that its owner agreed.",
+        "Yarnin's answer is a register: a place where people prove a voice is theirs, say how it may be used, and get paid when it is. Anyone can check the record."
+      ]
+    },
+    {
+      "h": "What I built",
+      "p": [
+        "I'm the platform's only engineer. I made the architecture and infrastructure decisions, built the application end to end, and I deploy, maintain and operate it."
+      ],
+      "list": [
+        "Voice registration: a consent form and five short scripts, read with the owner's own microphone.",
+        "Identity verification workflows, so nobody buys or sells a voice without a confirmed email and an ID check.",
+        "Audio watermarking: a hidden mark inside the audio itself.",
+        "Voice fingerprinting designed to recognise a copy after common edits such as re-encoding or trimming.",
+        "Signed consent records stating who agreed, to what and for how long, signed by both sides.",
+        "A public verification log of every certificate and licence, where any change shows.",
+        "Public verification: anyone can drop in an audio file or a certificate number and see whether a real person agreed to it.",
+        "Rights-Check, which lets AI companies check the register before they clone a voice."
+      ]
+    },
+    {
+      "h": "Security and privacy",
+      "p": [
+        "The whole product is a promise about consent, so the engineering has to keep that promise. Consent comes first: nothing is recorded before the owner agrees. When an account closes, the recordings and voice model are deleted, and only the records the law requires are kept.",
+        "Each layer covers a gap in the others. A watermark can be stripped, so a fingerprint recognises edited copies. A record can be disputed, so it is signed by both sides. A database can be quietly changed, so the public log makes changes visible."
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "type": "image",
+      "src": "/img/yarnin-verify.jpg",
+      "width": 1424,
+      "height": 782,
+      "alt": "Yarnin's public Verify page, headed 'Was this voice used with permission?', with options to check an audio file or a Consent Card",
+      "caption": "The public Verify page: anyone can check an audio file or a Consent Card, no account needed. Live site, captured 12 December 2026."
+    },
+    {
+      "type": "image",
+      "src": "/img/yarnin-log.jpg",
+      "width": 1424,
+      "height": 782,
+      "alt": "Yarnin's public log listing dated events such as Identity checked, Certificate issued and Voice checked against its owner, by public id",
+      "caption": "The public log: certificates and checks listed by public id, with no personal data. Live site, captured 12 December 2026."
+    }
+  ],
+  "lessons": [
+    "Being the only engineer means owning every decision and every outage, from architecture to support.",
+    "Trust features have to work together: each protection covers a weakness in another.",
+    "Privacy decisions, such as what to delete and what the law requires us to keep, belong in the design from day one."
+  ]
+}

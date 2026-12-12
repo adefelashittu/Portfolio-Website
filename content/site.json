@@ -1,0 +1,113 @@
+{
+  "url": "https://adefela-portfolio.netlify.app",
+  "name": "Adefela Shittu",
+  "positioning": "Technology professional · Software developer · Cybersecurity graduate",
+  "location": "Lagos, Nigeria",
+  "availability": "Open to software, IT, infrastructure and security roles, internships and graduate programmes",
+  "email": "adefela.shittu@gmail.com",
+  "linkedin": "https://www.linkedin.com/in/adefela-shittu",
+  "github": "https://github.com/adefelashittu",
+  "cv": "/Resources/Adefela-Shittu-Resume.pdf",
+  "description": "Adefela Shittu is a technology professional in Lagos who builds and runs real products: co-founder and CTO of Yarnin, project head at Celebration Cooperative Society, and head of design and IT for Ini Oluwa. BSc Cybersecurity, 2025.",
+
+  "hero": {
+    "headline": "Building, exploring and engineering technology.",
+    "statement": "I design, build and run real software products, from the first sketch to deployment and the day-to-day running that follows. A degree in cybersecurity shapes how I build, and it's where I want to grow."
+  },
+
+  "about": {
+    "title": "A builder first, with security at the foundation",
+    "paragraphs": [
+      "I studied cybersecurity in India, at APG Shimla University, and graduated in 2025. The degree gave me the theory: how networks behave, how attacks work and how systems are defended. What I wanted next was practice.",
+      "So I started building. Today I run the technology for three organisations. At Yarnin I designed and built the whole platform as its only engineer. At Celebration Cooperative Society I lead the build of a web platform and mobile app for members' savings and loans. For the artist Ini Oluwa I run the websites, the shop, the domains and the deployments.",
+      "That work spans software development, product design, infrastructure and operations, and I enjoy all of it. Security runs through it: consent records at Yarnin, approval rules at the cooperative. Alongside it I keep a home lab and write my own security tools, because cybersecurity is where I want my career to grow.",
+      "Before tech, I spent two years in customer service and logistics. That's where I learned to communicate clearly, keep accurate records and stay calm when things go wrong."
+    ]
+  },
+
+  "interests": [
+    { "name": "Software engineering", "note": "Designing systems that stay understandable as they grow." },
+    { "name": "Web development", "note": "Fast, accessible sites and the infrastructure behind them." },
+    { "name": "Application development", "note": "Products people use every week, like the cooperative's member app." },
+    { "name": "Cybersecurity", "note": "My academic foundation and the direction I want my career to take." },
+    { "name": "IT infrastructure", "note": "Domains, DNS, hosting and deployment that just keep working." },
+    { "name": "Systems engineering", "note": "How the parts of a system, and the rules around it, fit together." },
+    { "name": "Emerging technologies", "note": "AI and voice, and the questions of consent and trust they raise." }
+  ],
+
+  "skills": [
+    { "group": "Software engineering", "items": ["Python", "JavaScript", "HTML", "CSS", "MySQL", "Java", "C", "Full-stack web development", "Responsive interfaces", "E-commerce"] },
+    { "group": "Systems and infrastructure", "items": ["Linux", "Windows", "Git", "GitHub", "Vercel", "Netlify", "DNS", "Deployment", "Technical architecture"] },
+    { "group": "Security", "items": ["Nmap", "Wireshark", "Kali Linux", "Network reconnaissance", "Audio watermarking", "Voice fingerprinting", "Identity verification", "Audit logging", "Incident reporting"] },
+    { "group": "Ways of working", "items": ["Technical leadership", "System design", "Problem-solving", "Documentation", "Client communication", "Project coordination"] }
+  ],
+
+  "education": {
+    "degree": "BSc Cybersecurity",
+    "school": "APG Shimla University, India",
+    "period": "2021 – 2025"
+  },
+
+  "certifications": [
+    { "name": "Introduction to Dark Web, Anonymity and Cryptocurrency", "issuer": "EC-Council", "year": "2025" },
+    { "name": "Cybersecurity Job Simulation", "issuer": "Telstra, via Forage", "year": "2024" },
+    { "name": "Python 3", "issuer": "The ISO 9001 Group", "year": "2023" },
+    { "name": "Introduction to Cloud", "issuer": "IBM", "year": "2023" },
+    { "name": "Data Science 101", "issuer": "IBM", "year": "2023" },
+    { "name": "Information Security", "issuer": "The Open University", "year": "2023" },
+    { "name": "Python for Machine Learning", "issuer": "Great Learning", "year": "2023" },
+    { "name": "Python Fundamentals", "issuer": "Great Learning", "year": "2023" },
+    { "name": "Machine Learning", "issuer": "Simplilearn", "year": "2023" },
+    { "name": "Linux for Beginners", "issuer": "BitDegree", "year": "2023" },
+    { "name": "Introduction to Artificial Intelligence", "issuer": "Simplilearn", "year": "2023" },
+    { "name": "Introduction to IoT", "issuer": "Simplilearn", "year": "2022" }
+  ],
+
+  "experience": {
+    "current": [
+      {
+        "role": "Co-founder & Chief Technology Officer",
+        "org": "Yarnin",
+        "entity": "GuthPoint Canada Inc. · Remote",
+        "period": "Nov 2026 – Present",
+        "plain": "I built and run the whole platform: a marketplace where people register their voices, set the terms for their use, and get paid when someone licenses them.",
+        "points": [
+          "Designed, built and operate the platform as its sole engineer, from architecture to deployment and day-to-day operations.",
+          "Built the trust layer: audio watermarking, voice fingerprinting that survives editing, signed consent records, identity checks and a public verification log.",
+          "Built Rights-Check, which lets AI companies check the consent register before cloning a voice."
+        ],
+        "case": "yarnin"
+      },
+      {
+        "role": "Project Head",
+        "org": "Celebration Cooperative Society",
+        "entity": "Celebration Global Services Ltd",
+        "period": "Aug 2026 – Present",
+        "plain": "I lead the build of a web platform and mobile app that lets the cooperative's members save, borrow and keep track of their money online.",
+        "points": [
+          "Leading development of the web platform and mobile app for weekly contributions, receipt uploads, balances and loan applications.",
+          "Turning the cooperative's governance rules into technical controls, such as no officer approving their own payment or loan."
+        ],
+        "case": "celebration-society"
+      },
+      {
+        "role": "Head of Design & IT",
+        "org": "Ini Oluwa",
+        "entity": "Fine artist, selling worldwide from Nigeria",
+        "period": "Nov 2026 – Present",
+        "plain": "I look after everything digital for the artist, so the artist can focus on painting: the websites, the online shop, the domains and keeping it all running.",
+        "points": [
+          "Built iaminioluwa.site and run the helloini.com shop, including its redesign and online checkout.",
+          "Manage domains, DNS, deployment and maintenance, and design the artist-merchandise line."
+        ],
+        "case": "ini-oluwa"
+      }
+    ],
+    "earlier": [
+      { "role": "Logistics Coordinator", "org": "SGR Logistics Inc", "period": "2023 – 2024", "note": "Dispatch and freight brokerage: coordinated shipments and routes, kept clients updated and documentation accurate." },
+      { "role": "Logistics Coordinator", "org": "Roadwings Logistics", "period": "2023", "note": "Matched shippers with carriers, negotiated freight rates and managed transport paperwork." },
+      { "role": "Customer Service Associate", "org": "Peak Minders", "period": "2022 – 2023", "note": "Handled enquiries, complaints and orders for an Australian client and kept customer records accurate." }
+    ],
+    "simulation": { "role": "Cybersecurity Job Simulation", "org": "Telstra, via Forage", "period": "2024", "note": "A virtual job simulation, not employment at Telstra. I analysed a simulated security threat, planned mitigations and wrote an incident report for stakeholders." }
+  }
+}

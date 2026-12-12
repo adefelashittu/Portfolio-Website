@@ -1,0 +1,71 @@
+{
+  "slug": "cyberlab",
+  "order": 6,
+  "group": "lab",
+  "title": "CyberLab",
+  "tagline": "An isolated home lab for hands-on practice",
+  "role": "Personal lab",
+  "org": "VirtualBox",
+  "period": "Ongoing",
+  "summary": "A small virtual network on VirtualBox, cut off from my home network and the internet, where I practise reconnaissance, watch traffic in Wireshark and test my own tools against a real target.",
+  "stack": [
+    "VirtualBox",
+    "Kali Linux",
+    "Windows",
+    "Wireshark",
+    "Nmap"
+  ],
+  "links": [],
+  "diagram": {
+    "title": "The lab network",
+    "kind": "rail",
+    "nodes": [
+      {
+        "label": "Kali Linux",
+        "note": "10.10.10.5, the testing machine"
+      },
+      {
+        "label": "Isolated network",
+        "note": "10.10.10.0/24, no internet",
+        "tone": "accent"
+      },
+      {
+        "label": "Windows",
+        "note": "10.10.10.6, the target"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "h": "Why a lab",
+      "p": [
+        "University taught me how attacks and defences work in theory. The lab is where I try them for real, on machines I own, without any risk to anyone else's systems."
+      ]
+    },
+    {
+      "h": "What I use it for",
+      "list": [
+        "Practising network reconnaissance, such as port scans and service detection.",
+        "Capturing and reading traffic in Wireshark to see what protocols actually do.",
+        "Watching how a system behaves while something runs against it.",
+        "Testing my own tools, including Recon Scan, against a live target before they touch anything else."
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "type": "placeholder",
+      "label": "Screenshot: VirtualBox showing the lab machines",
+      "needed": "A screenshot of the VirtualBox manager with the Kali and Windows VMs"
+    },
+    {
+      "type": "placeholder",
+      "label": "Screenshot: a Wireshark capture from the lab",
+      "needed": "A Wireshark capture of lab-only traffic, no real addresses"
+    }
+  ],
+  "lessons": [
+    "Isolation comes first: a lab is only safe if it can't reach anything else.",
+    "Seeing packets in Wireshark makes protocols concrete in a way reading about them doesn't."
+  ]
+}
