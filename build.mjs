@@ -129,6 +129,7 @@ const productRow = (w, i) => `
 
 const labMini = w => {
   if (w.slug === 'recon-scan') return `<pre class="mini mini--term" aria-hidden="true">$ python3 main.py 127.0.0.1 --nmap\n[+] 2121  open  FTP\n[+] 2222  open  SSH\n[*] Report saved</pre>`;
+  if (w.slug === 'tic-tac-toe') return `<ul class="mini mini--ttt" aria-hidden="true">${['X','O','','O','X','','','','X'].map((c, i) => `<li${[0, 4, 8].includes(i) ? ' class="is-win"' : ''}>${c}</li>`).join('')}</ul>`;
   if (w.slug === 'malware-simulation') return `<ul class="mini mini--grid" aria-hidden="true">${w.diagram.nodes.map(n => `<li>${esc(n.label)}</li>`).join('')}</ul>`;
   return `<ul class="mini mini--net" aria-hidden="true">${w.diagram.nodes.map(n => `<li>${esc(n.label)}</li>`).join('')}</ul>`;
 };
@@ -181,8 +182,8 @@ const home = page({
     <div class="feats">${products.map(productRow).join('')}</div>
     <div class="lab" id="lab">
       <div class="lab__head reveal">
-        <h3>Security projects</h3>
-        <p>My academic foundation, put into practice: tools and simulations I built to understand how systems are attacked and defended.</p>
+        <h3>Security and side projects</h3>
+        <p>My academic foundation, put into practice: tools and simulations I built to understand how systems are attacked and defended, plus smaller builds that keep my engineering sharp.</p>
       </div>
       <div class="lab__grid">${lab.map(labItem).join('')}</div>
     </div>
@@ -281,7 +282,7 @@ function contactBlock() {
 // ---------- case studies ----------
 function casePage(w) {
   const idx = work.indexOf(w), next = work[(idx + 1) % work.length];
-  const crumbs = [['Home', '/'], [w.group === 'product' ? 'Selected work' : 'Security projects', w.group === 'product' ? '/#work' : '/#lab'], [w.title, caseUrl(w)]];
+  const crumbs = [['Home', '/'], [w.group === 'product' ? 'Selected work' : (w.slug === 'tic-tac-toe' ? 'Side projects' : 'Security projects'), w.group === 'product' ? '/#work' : '/#lab'], [w.title, caseUrl(w)]];
   return page({
     path: caseUrl(w),
     title: `${w.title}: ${w.tagline} · Adefela Shittu`,
