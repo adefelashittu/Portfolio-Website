@@ -1,6 +1,6 @@
 # adefela-portfolio
 
-Personal site of Adefela Shittu. A static site with no dependencies: Node builds HTML from JSON content.
+Personal site of Adefela Shittu, live at **[adefela-portfolio.netlify.app](https://adefela-portfolio.netlify.app)**. A static site with no dependencies: Node builds HTML from JSON content.
 
 ## Edit
 - Words, roles, skills and certifications: `content/site.json`
