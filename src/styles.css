@@ -199,9 +199,10 @@ a:hover .arr { transform: translateX(3px); }
 .lab__head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); margin-bottom: clamp(40px, 5vw, 64px); }
 .lab__head h3 { grid-column: 1 / span 4; font-size: clamp(2rem, 3.4vw, 3rem); }
 .lab__head p { grid-column: 6 / -1; color: var(--muted); }
-.lab__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--ink); }
+.lab__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--ink); }
 .lab__item { padding: 28px var(--gap) 8px 0; display: flex; flex-direction: column; }
-.lab__item + .lab__item { padding-left: var(--gap); border-left: 1px solid var(--line); }
+.lab__item:nth-child(even) { padding-left: var(--gap); border-left: 1px solid var(--line); }
+.lab__item:nth-child(n+3) { border-top: 1px solid var(--line); padding-top: 36px; margin-top: 28px; }
 .lab__item .link { margin-top: auto; align-self: flex-start; }
 .lab__n { color: var(--bronze-ink); margin: 24px 0 10px; }
 .lab__title { font: 400 clamp(1.7rem, 2.4vw, 2.2rem)/1.05 var(--serif); margin-bottom: 10px; }
@@ -215,9 +216,12 @@ a:hover .arr { transform: translateX(3px); }
 .mini--net::before { content: ""; position: absolute; left: 40px; right: 40px; top: 50%; height: 1px; background: var(--line-strong); }
 .mini--net li { position: relative; background: var(--paper); padding: 8px 10px; font: 500 11.5px/1.3 var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--ink); border: 1px solid var(--line-strong); border-radius: 3px; text-align: center; max-width: 9em; }
 .mini--net li:nth-child(2) { border-color: var(--bronze); color: var(--bronze-ink); }
+.mini--ttt { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.mini--ttt li { background: var(--paper); display: grid; place-items: center; font: 400 26px/1 var(--serif); color: var(--ink); }
+.mini--ttt li.is-win { color: var(--bronze-ink); }
 @media (max-width: 960px) {
   .lab__grid { grid-template-columns: 1fr; }
-  .lab__item, .lab__item + .lab__item { padding: 28px 0 32px; border-left: 0; border-bottom: 1px solid var(--line); }
+  .lab__item, .lab__item:nth-child(even), .lab__item:nth-child(n+3) { padding: 28px 0 32px; margin-top: 0; border-left: 0; border-top: 0; border-bottom: 1px solid var(--line); }
   .lab__head { display: block; }
   .lab__head p { margin-top: 16px; }
 }

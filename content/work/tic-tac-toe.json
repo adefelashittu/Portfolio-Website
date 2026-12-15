@@ -1,0 +1,53 @@
+{
+  "slug": "tic-tac-toe",
+  "order": 7,
+  "group": "lab",
+  "title": "Tic Tac Toe",
+  "tagline": "A desktop game with a computer opponent and tested logic",
+  "role": "Personal project",
+  "org": "Python and Tkinter",
+  "period": "Complete",
+  "summary": "A Tkinter version of the game known in Nigeria as \"X and O\", with single-player against the computer, two-player mode and live scores. I revisited it to fix turn-handling bugs, give the computer a real strategy and put the game logic under unit tests.",
+  "stack": ["Python", "Tkinter", "unittest", "Event-driven GUI"],
+  "links": [{ "label": "View on GitHub", "href": "https://github.com/adefelashittu/Tic-Tac-Toe" }],
+  "diagram": {
+    "title": "How the computer picks a move",
+    "kind": "rail",
+    "nodes": [
+      { "label": "Win", "note": "Take a move that completes three in a row", "tone": "accent" },
+      { "label": "Block", "note": "Stop the player's winning move" },
+      { "label": "Centre", "note": "Take the middle square if it's free" },
+      { "label": "Corner", "note": "Otherwise a free corner, then any side" }
+    ]
+  },
+  "sections": [
+    {
+      "h": "What it does",
+      "list": [
+        "Single Player against the computer, or Two Player on one screen.",
+        "A live turn indicator and running score, reset when the mode changes.",
+        "The winning line is highlighted at the end of each round."
+      ]
+    },
+    {
+      "h": "What I fixed",
+      "p": ["Reviewing my earlier version turned up timing bugs in single-player mode, the kind that only appear when events overlap:"],
+      "list": [
+        "A fast second click could place two marks before the computer replied. The board now locks while the computer moves.",
+        "After a round ended, a queued computer move could land on the fresh board and steal the first turn. Rounds now end cleanly.",
+        "Changing mode with a computer move still queued could crash the window. Pending moves are now cancelled."
+      ]
+    },
+    {
+      "h": "Tested logic",
+      "p": ["Win detection and the computer's move choice now live in plain functions, separate from the window code, so unit tests can check them directly: rows, columns and diagonals, taking a win, blocking a loss and preferring a win over a block."]
+    }
+  ],
+  "evidence": [
+    { "type": "terminal", "label": "Unit tests", "text": "$ python -m unittest discover -s tests -v\ntest_blocks_a_win ... ok\ntest_full_board ... ok\ntest_prefers_win_over_block ... ok\ntest_takes_a_win ... ok\ntest_takes_centre_then_corner ... ok\ntest_no_winner ... ok\ntest_rows_columns_and_diagonals ... ok\n\nRan 7 tests in 0.001s\nOK" }
+  ],
+  "lessons": [
+    "Event-driven code fails in the gaps between events, so state has to be guarded, not assumed.",
+    "Separating logic from the interface is what makes code testable."
+  ]
+}
