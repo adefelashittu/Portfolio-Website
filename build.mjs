@@ -124,7 +124,7 @@ const productRow = (w, i) => `
 </article>`;
 
 const labMini = w => {
-  if (w.slug === 'recon-scan') return `<pre class="mini mini--term" aria-hidden="true">$ python3 main.py 127.0.0.1 --nmap\n[+] 2121  open  FTP\n[+] 2222  open  SSH\n[*] Report saved</pre>`;
+  if (w.slug === 'recon-scan') return `<pre class="mini mini--term" aria-hidden="true">$ python3 main.py 127.0.0.1 \\\n    -p 1-10000\n[+] 2121  open  FTP\n[+] 2222  open  SSH</pre>`;
   if (w.slug === 'tic-tac-toe') return `<ul class="mini mini--ttt" aria-hidden="true">${['X','O','','O','X','','','','X'].map((c, i) => `<li${[0, 4, 8].includes(i) ? ' class="is-win"' : ''}>${c}</li>`).join('')}</ul>`;
   if (w.slug === 'malware-simulation') return `<ul class="mini mini--grid" aria-hidden="true">${w.diagram.nodes.map(n => `<li>${esc(n.label)}</li>`).join('')}</ul>`;
   return `<ul class="mini mini--net" aria-hidden="true">${w.diagram.nodes.map(n => `<li>${esc(n.label)}</li>`).join('')}</ul>`;
