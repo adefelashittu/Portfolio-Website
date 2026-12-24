@@ -328,7 +328,7 @@ a:hover .arr { transform: translateX(3px); }
 .contact__list div { display: grid; grid-template-columns: 7em minmax(0, 1fr); gap: 16px; padding: 14px 0; border-bottom: 1px solid #3a372f; }
 .contact__list dt { font: 500 12px/1.9 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: #a59d8f; }
 .contact__list dd { margin: 0; color: var(--ivory); }
-.contact__list a { text-decoration-color: #5d584e; display: inline-block; padding: 2px 0; }
+.contact__list a { text-decoration-color: #5d584e; display: inline-block; padding: 2px 0; max-width: 100%; overflow-wrap: anywhere; }
 .contact :focus-visible { outline-color: var(--champagne); }
 @media (max-width: 860px) { .contact__email, .contact__list { grid-column: 1 / -1; } }
 
@@ -368,10 +368,6 @@ a:hover .arr { transform: translateX(3px); }
 .term__bar { display: flex; align-items: center; gap: 14px; padding: 12px 16px; border-bottom: 1px solid #34312a; font: 400 13px/1.4 var(--sans); color: #a59d8f; }
 .term__dots { display: inline-flex; gap: 6px; flex: none; } .term__dots i { width: 9px; height: 9px; border-radius: 50%; background: #4a463e; }
 .term pre { margin: 0; padding: 20px; overflow-x: auto; color: #e3dccd; font: 400 13px/1.7 var(--mono); }
-.ph { margin: 0; }
-.ph__frame { aspect-ratio: 16 / 9; display: grid; place-content: center; justify-items: center; gap: 10px; padding: 24px; text-align: center; border: 1px dashed var(--line-strong); border-radius: 6px; background: repeating-linear-gradient(135deg, transparent 0 14px, rgba(168, 135, 90, .07) 14px 15px), var(--paper); }
-.ph__tag { font: 500 11.5px/1.5 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--bronze-ink); }
-.ph__label { font: 400 1.35rem/1.25 var(--serif); color: var(--ink); max-width: 24ch; }
 .next { border-top: 1px solid var(--line); }
 .next a { display: flex; flex-direction: column; gap: 10px; padding: clamp(48px, 7vw, 88px) 0; text-decoration: none; }
 .next__t { display: inline-flex; align-items: center; gap: 16px; font: 400 clamp(2.4rem, 5.6vw, 5rem)/1 var(--serif); color: var(--ink); letter-spacing: -0.02em; }

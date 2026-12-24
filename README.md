@@ -1,4 +1,4 @@
-# adefela-portfolio
+# Portfolio Website
 
 Personal site of Adefela Shittu, live at **[adefela-portfolio.netlify.app](https://adefela-portfolio.netlify.app)**. A static site with no dependencies: Node builds HTML from JSON content.
 
@@ -13,6 +13,8 @@ Personal site of Adefela Shittu, live at **[adefela-portfolio.netlify.app](https
     node serve.mjs        # preview at http://127.0.0.1:4173
     node tools/check.mjs  # with serve running: overflow at 320px, reduced motion, one h1 per page
 
+The check needs Google Chrome. If it isn't on your PATH as `google-chrome`, set `CHROME` to its location.
+
 Requires Node 22 or later.
 
 ## Deploy (Netlify)
@@ -20,5 +22,5 @@ Requires Node 22 or later.
 Push to the connected repo and Netlify builds it. To deploy by hand, drag `dist/` into Netlify's deploy page.
 
 ## Screenshots to add
-Each case study's `evidence` list has `placeholder` items. Each one names the screenshot it needs.
+A `placeholder` item in a case study's `evidence` list names a screenshot it needs. Placeholders are hidden on the site, and the build lists them.
 To add a screenshot, put the image in `static/img/` and replace that placeholder with your own entry.

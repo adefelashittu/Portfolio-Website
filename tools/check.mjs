@@ -1,7 +1,7 @@
 // QA: no horizontal overflow at 320px and content visible with reduced motion, every page. Uses Chrome's DevTools protocol, no deps.
 import { spawn } from 'node:child_process';
-const pages = ['/', '/work/yarnin/', '/work/celebration-society/', '/work/ini-oluwa/', '/projects/recon-scan/', '/projects/malware-simulation/', '/projects/cyberlab/', '/nope/'];
-const chrome = spawn('google-chrome', ['--headless=new', '--no-sandbox', '--disable-gpu', '--remote-debugging-port=9333', 'about:blank']);
+const pages = ['/', '/work/yarnin/', '/work/celebration-society/', '/work/ini-oluwa/', '/projects/recon-scan/', '/projects/malware-simulation/', '/projects/cyberlab/', '/projects/tic-tac-toe/', '/nope/'];
+const chrome = spawn(process.env.CHROME || 'google-chrome', ['--headless=new', '--no-sandbox', '--disable-gpu', '--remote-debugging-port=9333', 'about:blank']);
 await new Promise(r => setTimeout(r, 1500));
 const [{ webSocketDebuggerUrl }] = (await (await fetch('http://127.0.0.1:9333/json')).json()).filter(t => t.type === 'page');
 const ws = new WebSocket(webSocketDebuggerUrl); await new Promise(r => ws.onopen = r);

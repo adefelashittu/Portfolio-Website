@@ -36,10 +36,6 @@ function shot(e) {
   return `<figure class="shot"><img src="${e.src}" width="${e.width}" height="${e.height}" alt="${esc(e.alt)}" loading="lazy" decoding="async"><figcaption>${esc(e.caption)}</figcaption></figure>`;
 }
 
-function placeholder(p) {
-  return `<figure class="ph"><div class="ph__frame"><span class="ph__tag">Screenshot to come</span><p class="ph__label">${esc(p.label.replace(/^Screenshot: /, '').replace(/^./, c => c.toUpperCase()))}</p></div></figure>`;
-}
-
 const nav = (active) => `
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav" data-nav>
@@ -282,6 +278,7 @@ function contactBlock() {
 // ---------- case studies ----------
 function casePage(w) {
   const idx = work.indexOf(w), next = work[(idx + 1) % work.length];
+  const evidence = w.evidence.filter(e => e.type !== 'placeholder'); // a to-do note, not page content
   const crumbs = [['Home', '/'], [w.group === 'product' ? 'Selected work' : (w.slug === 'tic-tac-toe' ? 'Side projects' : 'Security projects'), w.group === 'product' ? '/#work' : '/#lab'], [w.title, caseUrl(w)]];
   return page({
     path: caseUrl(w),
@@ -315,10 +312,10 @@ function casePage(w) {
       <h2>${esc(s.h)}</h2>
       <div>${(s.p || []).map(p => `<p>${esc(p)}</p>`).join('')}${s.list ? `<ul>${s.list.map(i => `<li>${esc(i)}</li>`).join('')}</ul>` : ''}</div>
     </section>`).join('')}
-    <section class="case__sec reveal">
-      <h2>${w.evidence.some(e => e.type === 'terminal') ? 'In action' : 'Screens'}</h2>
-      <div class="case__evidence">${w.evidence.map(e => e.type === 'terminal' ? terminal(e.text, e.label) : e.type === 'image' ? shot(e) : placeholder(e)).join('')}</div>
-    </section>
+    ${evidence.length ? `<section class="case__sec reveal">
+      <h2>${evidence.some(e => e.type === 'terminal') ? 'In action' : 'Screens'}</h2>
+      <div class="case__evidence">${evidence.map(e => e.type === 'terminal' ? terminal(e.text, e.label) : shot(e)).join('')}</div>
+    </section>` : ''}
     <section class="case__sec reveal">
       <h2>What I learned</h2>
       <div><ul>${w.lessons.map(l => `<li>${esc(l)}</li>`).join('')}</ul></div>
@@ -365,4 +362,6 @@ for (const [file, html] of pages) {
   }
 }
 if (broken.length) { console.error('Broken internal links:\n' + broken.join('\n')); process.exit(1); }
+const todo = work.flatMap(w => w.evidence.filter(e => e.type === 'placeholder').map(e => `  ${w.slug}: ${e.needed}`));
+if (todo.length) console.log('Screenshots still to add (hidden on the site):\n' + todo.join('\n'));
 console.log(`Built ${pages.size} pages, ${urls.length} in the sitemap; all internal links resolve.`);

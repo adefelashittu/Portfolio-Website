@@ -27,7 +27,7 @@
     const seen = new IntersectionObserver(entries => {
       entries.forEach(en => {
         if (!en.isIntersecting) return;
-        links.forEach(a => a.toggleAttribute('aria-current', a.dataset.section === en.target.id));
+        links.forEach(a => a.dataset.section === en.target.id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
       });
     }, { rootMargin: '-45% 0px -50% 0px' });
     sections.forEach(s => seen.observe(s));

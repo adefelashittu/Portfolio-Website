@@ -6,7 +6,7 @@
   "tagline": "Automated reconnaissance for authorised testing",
   "role": "Personal project",
   "org": "Python, standard library only",
-  "period": "v3.0.0",
+  "period": "v3.0.1",
   "summary": "A Python tool that takes a domain or IP address and maps what's exposed: open ports, the services behind them, their versions and the target's subdomains, written up as Markdown and JSON reports.",
   "stack": [
     "Python",
