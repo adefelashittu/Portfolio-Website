@@ -6,12 +6,14 @@
   const nav = document.querySelector('[data-nav]');
   const toggle = document.querySelector('.nav__toggle');
   const menu = document.getElementById('menu');
+  const behind = document.querySelectorAll('main, .foot');
 
   addEventListener('scroll', () => nav.classList.toggle('is-scrolled', scrollY > 8), { passive: true });
 
   const setMenu = open => {
     toggle.setAttribute('aria-expanded', String(open));
     menu.hidden = !open;
+    behind.forEach(el => { el.inert = open; }); // keep Tab out of the page under the menu
     document.body.style.overflow = open ? 'hidden' : '';
     if (open) menu.querySelector('a').focus();
   };
