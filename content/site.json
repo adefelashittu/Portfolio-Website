@@ -73,7 +73,7 @@
         "plain": "I built and run the whole platform: a marketplace where people register their voices, set the terms for their use, and get paid when someone licenses them.",
         "points": [
           "Designed, built and operate the platform as its sole engineer, from architecture to deployment and day-to-day operations.",
-          "Built the trust layer: audio watermarking, voice fingerprinting that survives editing, signed consent records, identity checks and a public verification log.",
+          "Built the trust layer: audio watermarking, voice fingerprinting designed to recognise a copy after common edits, signed consent records, identity checks and a public verification log.",
           "Built Rights-Check, which lets AI companies check the consent register before cloning a voice."
         ],
         "case": "yarnin"
