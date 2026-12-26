@@ -1,6 +1,6 @@
 {
   "slug": "recon-scan",
-  "order": 4,
+  "order": 6,
   "group": "lab",
   "title": "Recon Scan",
   "tagline": "Automated reconnaissance for authorised testing",

@@ -1,6 +1,6 @@
 {
   "slug": "cyberlab",
-  "order": 6,
+  "order": 8,
   "group": "lab",
   "title": "CyberLab",
   "tagline": "An isolated home lab for hands-on practice",

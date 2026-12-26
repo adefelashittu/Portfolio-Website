@@ -1,0 +1,86 @@
+{
+  "slug": "phishing-email-analyser",
+  "order": 5,
+  "group": "lab",
+  "title": "Phishing Email Analyser",
+  "tagline": "Explains what is wrong with a suspicious email, safely",
+  "role": "Personal project",
+  "org": "Python, standard library only",
+  "period": "v1.0.0",
+  "summary": "A Python tool that takes a suspicious email apart, explains each warning sign and writes a report ready to paste into a ticket, without opening a single link or attachment.",
+  "stack": [
+    "Python",
+    "Email security",
+    "SPF, DKIM and DMARC",
+    "MITRE ATT&CK",
+    "Incident reporting",
+    "unittest"
+  ],
+  "links": [
+    {
+      "label": "View on GitHub",
+      "href": "https://github.com/adefelashittu/Phishing-Email-Analyser"
+    }
+  ],
+  "diagram": {
+    "title": "Four kinds of warning sign",
+    "kind": "rail",
+    "nodes": [
+      {
+        "label": "Sender",
+        "note": "SPF, DKIM, DMARC, look-alike domains, hidden reply addresses"
+      },
+      {
+        "label": "Links",
+        "note": "Text that shows one site and opens another",
+        "tone": "accent"
+      },
+      {
+        "label": "Attachments",
+        "note": "Double endings, disguised programs, SHA-256 hashes"
+      },
+      {
+        "label": "Wording",
+        "note": "Pressure, secrecy, requests for a PIN, OTP or BVN"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "h": "The problem",
+      "p": [
+        "Someone forwards an email and asks “is this real?”. Answering well means reading headers, checking where links really go and handling attachments without setting anything off, then writing it all down."
+      ]
+    },
+    {
+      "h": "Measured on real mail",
+      "p": [
+        "Catching a phishing email is only half the job. A tool that cries wolf gets ignored, so it was measured on genuine emails from a public collection."
+      ],
+      "list": [
+        "On 1,400 genuine emails kept aside for the final test, 1 was wrongly called likely phishing and 28 were marked suspicious.",
+        "On 250 busy newsletters used for tuning, wrong “likely phishing” results fell from 43 to 6 after three fixes.",
+        "How much real phishing it catches has not been measured yet. The sample attacks were written for this project."
+      ]
+    },
+    {
+      "h": "Engineering choices",
+      "list": [
+        "Only the receiving server’s own sender checks are trusted, because an attacker can write fake ones lower down.",
+        "Urgent wording alone can never produce “likely phishing”. Real companies write urgent emails too.",
+        "Reports make every link and address unclickable, so they are safe to share."
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "type": "terminal",
+      "label": "A practice email from a made-up bank",
+      "text": "$ python3 main.py samples/phish-1-bank-login.eml --trusted samples/trusted.txt\nphish-1-bank-login.eml: LIKELY PHISHING (100/100)\n  From:    Lagoon Bank Security <alerts[@]lagoonbank[.]example>\n  Subject: Your account will be blocked within 24 hours\n  +40  DMARC failed: lagoonbank[.]example did not authorise this email\n  +40  Link text shows a different site: Shows www[.]lagoonbank[.]example, opens lagoonbank-verify[.]example\n  +35  Look-alike link: lagoonbank-verify[.]example looks like lagoonbank[.]example\n  +10  Pressure to act fast: \"account will be blocked\"\n  +15  Asks for secret information: \"BVN\""
+    }
+  ],
+  "lessons": [
+    "The first version flagged far too many newsletters. Measuring it on real mail showed which checks were too strict.",
+    "Some attacks, such as a plain request for a payment, have no technical sign. The tool can only say “suspicious”, and a person has to decide."
+  ]
+}

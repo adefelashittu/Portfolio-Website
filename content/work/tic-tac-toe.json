@@ -1,6 +1,6 @@
 {
   "slug": "tic-tac-toe",
-  "order": 7,
+  "order": 9,
   "group": "lab",
   "title": "Tic Tac Toe",
   "tagline": "A desktop game with a computer opponent and tested logic",

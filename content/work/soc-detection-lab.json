@@ -1,0 +1,92 @@
+{
+  "slug": "soc-detection-lab",
+  "order": 4,
+  "group": "lab",
+  "title": "SOC Detection Lab",
+  "tagline": "Detection rules tested on recordings of real attack techniques",
+  "role": "Personal project",
+  "org": "Python, standard library only",
+  "period": "v1.0.0",
+  "summary": "Detection rules for Windows and SSH attacks, mapped to MITRE ATT&CK and scored on public attack recordings, with two written investigations.",
+  "stack": [
+    "Python",
+    "MITRE ATT&CK",
+    "Sysmon and Windows logs",
+    "SSH logs",
+    "Incident reporting",
+    "unittest"
+  ],
+  "links": [
+    {
+      "label": "View on GitHub",
+      "href": "https://github.com/adefelashittu/SOC-Detection-Lab"
+    }
+  ],
+  "diagram": {
+    "title": "From log to decision",
+    "kind": "rail",
+    "nodes": [
+      {
+        "label": "Read",
+        "note": "Sysmon, Windows Security and SSH logs in one format"
+      },
+      {
+        "label": "Detect",
+        "note": "25 Windows rules and 4 SSH checks"
+      },
+      {
+        "label": "Triage",
+        "note": "Why it matters, harmless causes, what to check next",
+        "tone": "accent"
+      },
+      {
+        "label": "Score",
+        "note": "Measured on attacks the rules had never seen"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "h": "The problem",
+      "p": [
+        "A detection rule that catches the attack it was written for proves very little. What matters is whether it catches the next one, and whether an analyst can act on the alert."
+      ]
+    },
+    {
+      "h": "An honest test",
+      "p": [
+        "The rules were written from 22 recordings of attack techniques and committed. Only then were they run on 20 recordings they had never seen."
+      ],
+      "list": [
+        "Tuning set: 22 of 22 named correctly, as expected.",
+        "Unseen set: 8 of 20 named correctly, 5 more raised another alert, and 7 were missed.",
+        "Every miss is explained in a public to-do list, along with the evidence that was in the log."
+      ]
+    },
+    {
+      "h": "Two investigations",
+      "list": [
+        "Password guessing against an SSH server: six addresses made hundreds of attempts, and one login succeeded. The case works through why that login looks normal, and why it still needs checking.",
+        "Administrator rights through fodhelper: a second-by-second timeline from a normal user to an administrator PowerShell connected to the attacker, with the registry evidence deleted afterwards."
+      ]
+    },
+    {
+      "h": "Engineering choices",
+      "p": [
+        "Every rule is tested on an attack it must catch and a normal look-alike it must ignore. Log text is treated as hostile, so a username written to look like an IP address can’t fool the parser. Recordings are downloaded from their owners and checked against a known SHA-256."
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "type": "terminal",
+      "label": "The real SSH log: six attackers, one successful login",
+      "text": "$ python3 main.py scan data/openssh_2k.log\n[*] openssh_2k.log: 2000 records, 11 alerts\n[MEDIUM] SSH-001 SSH password brute force  LabSZ  112.95.230.3: 26 failed passwords, up to 26 in 10 minutes, 3 username(s)\n[MEDIUM] SSH-001 SSH password brute force  LabSZ  5.188.10.180: 18 failed passwords, up to 18 in 10 minutes, 7 username(s)\n[MEDIUM] SSH-002 One address trying many usernames  LabSZ  5.188.10.180: 7 usernames, including  0101, 0, 1234, admin, default, ftp, guest\n[MEDIUM] SSH-001 SSH password brute force  LabSZ  185.190.58.151: 17 failed passwords, up to 17 in 10 minutes, 3 username(s)\n[MEDIUM] SSH-001 SSH password brute force  LabSZ  103.99.0.122: 46 failed passwords, up to 30 in 10 minutes, 19 username(s)\n[MEDIUM] SSH-002 One address trying many usernames  LabSZ  103.99.0.122: 19 usernames, including 1234, Management, PlcmSpIp, admin, anonymous, cisco, ftp, ftpuser\n[MEDIUM] SSH-001 SSH password brute force  LabSZ  187.141.143.180: 80 failed passwords, up to 80 in 10 minutes, 28 username(s)\n[MEDIUM] SSH-002 One address trying many usernames  LabSZ  187.141.143.180: 28 usernames, including abc, bssh, butter, cyrus, deploy, eoor, ftp, ghost\n[MEDIUM] SSH-001 SSH password brute force  LabSZ  183.62.140.253: 286 failed passwords, up to 279 in 10 minutes, 10 username(s)\n[MEDIUM] SSH-002 One address trying many usernames  LabSZ  183.62.140.253: 10 usernames, including 123, 123456, boot, dff, git, oracle, root, test\n[LOW] SSH-004 SSH login to review  LabSZ  fztu logged in from 119.137.62.142 with 0 earlier failure(s)"
+    }
+  ],
+  "lessons": [
+    "Testing on unseen data changes the story: the score went from 22 of 22 to 8 of 20.",
+    "One rule raised 109 false alerts in a single recording, all from a diagnostic script that ships with Windows.",
+    "The most useful question in the SSH case was not “who attacked?” but “did anyone get in?”"
+  ]
+}

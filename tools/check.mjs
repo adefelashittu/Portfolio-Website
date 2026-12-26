@@ -1,8 +1,11 @@
 // QA: no horizontal overflow at 320px and content visible with reduced motion, every page. Uses Chrome's DevTools protocol, no deps.
 import { spawn } from 'node:child_process';
-const pages = ['/', '/work/yarnin/', '/work/celebration-society/', '/work/ini-oluwa/', '/projects/recon-scan/', '/projects/malware-simulation/', '/projects/cyberlab/', '/projects/tic-tac-toe/', '/nope/'];
+const pages = ['/', '/work/yarnin/', '/work/celebration-society/', '/work/ini-oluwa/', '/projects/soc-detection-lab/', '/projects/phishing-email-analyser/', '/projects/recon-scan/', '/projects/malware-simulation/', '/projects/cyberlab/', '/projects/tic-tac-toe/', '/nope/'];
 const chrome = spawn(process.env.CHROME || 'google-chrome', ['--headless=new', '--no-sandbox', '--disable-gpu', '--remote-debugging-port=9333', 'about:blank']);
-await new Promise(r => setTimeout(r, 1500));
+for (let i = 0; i < 40; i++) { // Chrome can take a while to start
+  if (await fetch('http://127.0.0.1:9333/json').then(r => r.ok, () => false)) break;
+  await new Promise(r => setTimeout(r, 500));
+}
 const [{ webSocketDebuggerUrl }] = (await (await fetch('http://127.0.0.1:9333/json')).json()).filter(t => t.type === 'page');
 const ws = new WebSocket(webSocketDebuggerUrl); await new Promise(r => ws.onopen = r);
 let id = 0; const pending = new Map();
