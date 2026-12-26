@@ -176,7 +176,7 @@ const home = page({
 
 <section class="sec" id="work" aria-labelledby="work-h">
   <div class="wrap">
-    ${sectionHead('01', 'Selected work', 'Products I build and run', 'Three organisations rely on technology I designed, built or run, from a voice-consent marketplace to a cooperative’s savings platform.').replace('<h2>', '<h2 id="work-h">')}
+    ${sectionHead('01', 'Selected work', 'Products I build and run', 'Three organisations rely on technology I designed, built or run, from a public record for voice consent to a cooperative’s savings platform.').replace('<h2>', '<h2 id="work-h">')}
     <div class="feats">${products.map(productRow).join('')}</div>
     <div class="lab" id="lab">
       <div class="lab__head reveal">

@@ -3,18 +3,18 @@
   "order": 1,
   "group": "product",
   "title": "Yarnin",
-  "tagline": "Trust infrastructure for a consent-based voice marketplace",
+  "tagline": "Canada’s public record for voice consent",
   "role": "Co-founder & CTO, sole engineer",
   "org": "GuthPoint Canada Inc.",
   "period": "Nov 2026 – Present",
-  "summary": "A bilingual Canadian marketplace where people register their voices, set the terms for their use and get paid per licence. I designed, built and operate the platform on my own.",
+  "summary": "A bilingual platform where people prove a voice is theirs, then license it on their terms or seal it. Buyers get a licence with proof anyone can check. I designed, built and operate it on my own.",
   "stack": [
     "Full-stack web application",
-    "Audio watermarking",
-    "Voice fingerprinting",
     "Identity verification",
     "Signed records",
-    "Public log"
+    "Public log",
+    "Rights-Check API",
+    "Audio watermarking and fingerprinting"
   ],
   "links": [
     {
@@ -27,29 +27,29 @@
     "kind": "rail",
     "nodes": [
       {
-        "label": "Register",
-        "note": "Consent form and five short scripts"
-      },
-      {
-        "label": "Verify",
-        "note": "Identity check on both sides"
-      },
-      {
-        "label": "Protect",
-        "note": "Watermark and fingerprint",
-        "tone": "accent"
+        "label": "Certify",
+        "note": "ID check, consent on video, voice samples"
       },
       {
         "label": "Record",
-        "note": "Signed consent record"
+        "note": "Signed certificate and public log entry",
+        "tone": "accent"
       },
       {
-        "label": "Publish",
-        "note": "Entry in the public log"
+        "label": "Decide",
+        "note": "Set licence terms, or seal the voice"
       },
       {
         "label": "License",
-        "note": "Paid per licence; Rights-Check for AI"
+        "note": "Flat price for a use, territory and term"
+      },
+      {
+        "label": "Check",
+        "note": "Rights-Check gives a signed answer"
+      },
+      {
+        "label": "Verify",
+        "note": "Anyone can check a file or certificate"
       }
     ]
   },
@@ -58,7 +58,14 @@
       "h": "The problem",
       "p": [
         "AI can now copy a voice from a few minutes of audio. For narrators, actors and podcasters, that turns their voice into something that can be used without asking. Buyers who want to use a voice properly have no simple way to prove that its owner agreed.",
-        "Yarnin's answer is a register: a place where people prove a voice is theirs, say how it may be used, and get paid when it is. Anyone can check the record."
+        "Yarnin's answer is a public record: a place where people prove a voice is theirs, say how it may be used, and get paid when it is. They can also seal it, which puts their refusal on record. Anyone can check."
+      ]
+    },
+    {
+      "h": "What changed in December 2026",
+      "p": [
+        "Yarnin began as a marketplace that also produced AI audio. On 22 December 2026 it stopped making audio and became a neutral record: it certifies voices, sells licences and answers whether a use is allowed, while the audio is made on other platforms.",
+        "Buyers now pay one flat price per licence, set by the voice's owner, plus a service fee. There is no plan or per-character charge."
       ]
     },
     {
@@ -67,21 +74,21 @@
         "I'm the platform's only engineer. I made the architecture and infrastructure decisions, built the application end to end, and I deploy, maintain and operate it."
       ],
       "list": [
-        "Voice registration: a consent form and five short scripts, read with the owner's own microphone.",
-        "Identity verification workflows, so nobody buys or sells a voice without a confirmed email and an ID check.",
-        "Audio watermarking: a hidden mark inside the audio itself.",
-        "Voice fingerprinting designed to recognise a copy after common edits such as re-encoding or trimming.",
-        "Signed consent records stating who agreed, to what and for how long, signed by both sides.",
-        "A public verification log of every certificate and licence, where any change shows.",
-        "Public verification: anyone can drop in an audio file or a certificate number and see whether a real person agreed to it.",
-        "Rights-Check, which lets AI companies check the register before they clone a voice."
+        "Voice certification: an ID check, consent given on video, and voice samples.",
+        "A signed certificate for each voice, which its owner can keep outside Yarnin and anyone can check.",
+        "Licensing: owners set the price, the uses and territories they allow, and the uses they never allow.",
+        "Sealing: an owner can certify a voice and license it to no one.",
+        "A public, tamper-evident log of certificates and licences, listed by id with no names or audio.",
+        "Public verification: anyone can check an audio file or a certificate without an account.",
+        "Rights-Check, an API that lets a company ask whether a registered voice may be cloned or used, and returns a signed answer.",
+        "Audio watermarking and fingerprinting, built for the audio Yarnin made before 22 December 2026 and still used to check those files."
       ]
     },
     {
       "h": "Security and privacy",
       "p": [
-        "The whole product is a promise about consent, so the engineering has to keep that promise. Consent comes first: nothing is recorded before the owner agrees. When an account closes, the recordings and voice model are deleted, and only the records the law requires are kept.",
-        "Each layer covers a gap in the others. A watermark can be stripped, so a fingerprint recognises edited copies. A record can be disputed, so it is signed by both sides. A database can be quietly changed, so the public log makes changes visible."
+        "The whole product is a promise about consent, so the engineering has to keep that promise. Consent comes first: nothing is recorded before the owner agrees. When an account closes, the recordings and voice template are deleted, and only the records the law requires are kept.",
+        "Each layer covers a gap in the others. A certificate could be altered, so it is signed and anyone can check the signature. A database can be quietly changed, so the public log makes changes detectable. The limits are published too: a seal records a refusal, but it can't stop someone who never asks."
       ]
     }
   ],
@@ -91,8 +98,8 @@
       "src": "/img/yarnin-verify.jpg",
       "width": 1424,
       "height": 782,
-      "alt": "Yarnin's public Verify page, headed 'Was this voice used with permission?', with options to check an audio file or a Consent Card",
-      "caption": "The public Verify page: anyone can check an audio file or a Consent Card, no account needed. Live site, captured 12 December 2026."
+      "alt": "Yarnin's public Verify page, headed 'Was this voice used with permission?', with options to check an audio file, a Voice Passport or whether a voice can be used",
+      "caption": "The public Verify page: anyone can check an audio file or a certificate, no account needed. Live site, captured 26 December 2026."
     },
     {
       "type": "image",
@@ -100,7 +107,7 @@
       "width": 1424,
       "height": 782,
       "alt": "Yarnin's public log listing dated events such as Identity checked, Certificate issued and Voice checked against its owner, by public id",
-      "caption": "The public log: certificates and checks listed by public id, with no personal data. Live site, captured 12 December 2026."
+      "caption": "The public log: certificates and checks listed by public id, with no personal data. Live site, captured 26 December 2026."
     }
   ],
   "lessons": [

@@ -38,7 +38,7 @@
   "skills": [
     { "group": "Software engineering", "items": ["Python", "JavaScript", "HTML", "CSS", "MySQL", "Java", "C", "Full-stack web development", "Responsive interfaces", "E-commerce"] },
     { "group": "Systems and infrastructure", "items": ["Linux", "Windows", "Git", "GitHub", "Vercel", "Netlify", "DNS", "Deployment", "Technical architecture"] },
-    { "group": "Security", "items": ["Nmap", "Wireshark", "Kali Linux", "Network reconnaissance", "Audio watermarking", "Voice fingerprinting", "Identity verification", "Audit logging", "Incident reporting"] },
+    { "group": "Security", "items": ["Nmap", "Wireshark", "Kali Linux", "Network reconnaissance", "Audio watermarking", "Audio fingerprinting", "Identity verification", "Audit logging", "Incident reporting"] },
     { "group": "Ways of working", "items": ["Technical leadership", "System design", "Problem-solving", "Documentation", "Client communication", "Project coordination"] }
   ],
 
@@ -70,11 +70,11 @@
         "org": "Yarnin",
         "entity": "GuthPoint Canada Inc. · Remote",
         "period": "Nov 2026 – Present",
-        "plain": "I built and run the whole platform: a marketplace where people register their voices, set the terms for their use, and get paid when someone licenses them.",
+        "plain": "I built and run the whole platform: a public record where people prove a voice is theirs, then license it on their own terms or seal it.",
         "points": [
           "Designed, built and operate the platform as its sole engineer, from architecture to deployment and day-to-day operations.",
-          "Built the trust layer: audio watermarking, voice fingerprinting designed to recognise a copy after common edits, signed consent records, identity checks and a public verification log.",
-          "Built Rights-Check, which lets AI companies check the consent register before cloning a voice."
+          "Built the trust layer: identity checks, signed consent records and licences, a tamper-evident public log and public verification, plus watermarking and fingerprinting for the audio Yarnin made until December 2026.",
+          "Built Rights-Check, an API that lets companies check what a voice’s owner allows before cloning or using it."
         ],
         "case": "yarnin"
       },
