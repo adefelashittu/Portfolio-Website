@@ -59,7 +59,7 @@
       ],
       "list": [
         "On 1,400 genuine emails kept aside for the final test, 1 was wrongly called likely phishing and 28 were marked suspicious.",
-        "On 250 busy newsletters used for tuning, wrong “likely phishing” results fell from 43 to 6 after three fixes.",
+        "On 250 busy newsletters used for tuning, wrong “likely phishing” results fell from 43 to 6 once the over-strict checks were tuned.",
         "How much real phishing it catches has not been measured yet. The sample attacks were written for this project."
       ]
     },
