@@ -106,12 +106,12 @@ ${footer()}
 
 // ---------- home ----------
 const person = {
-  '@context': 'https://schema.org', '@type': 'Person', name: site.name, url: site.url + '/',
+  '@type': 'Person', '@id': site.url + '/#person', name: site.name, url: site.url + '/', description: site.description,
   jobTitle: 'Co-founder & Chief Technology Officer', worksFor: { '@type': 'Organization', name: 'Yarnin (GuthPoint Canada Inc.)', url: 'https://yarnin.ca' },
   alumniOf: { '@type': 'CollegeOrUniversity', name: 'APG Shimla University' },
   address: { '@type': 'PostalAddress', addressLocality: 'Lagos', addressCountry: 'NG' },
   email: 'mailto:' + site.email, sameAs: [site.linkedin, site.github],
-  knowsAbout: ['Software development', 'Web development', 'Cybersecurity', 'IT infrastructure'],
+  knowsAbout: ['Cybersecurity', 'Threat detection', 'Phishing analysis', 'Software development', 'Web development', 'IT infrastructure'],
 };
 
 const productRow = (w, i) => `
@@ -154,13 +154,13 @@ const sectionHead = (n, label, title, lead = '') => `
 const X = site.experience;
 const home = page({
   path: '/',
-  title: 'Adefela Shittu: software, infrastructure and security, Lagos',
+  title: 'Adefela Shittu | Cybersecurity graduate and CTO of Yarnin, Lagos',
   description: site.description,
-  jsonld: [person, { '@context': 'https://schema.org', '@type': 'ProfilePage', url: site.url + '/', mainEntity: { '@type': 'Person', name: site.name } }],
+  jsonld: [{ '@context': 'https://schema.org', '@type': 'ProfilePage', url: site.url + '/', mainEntity: person }],
   body: `
 <section class="hero" id="top" aria-labelledby="hero-h">
   <div class="wrap hero__grid">
-    <p class="mono hero__pos">${esc(site.positioning)}</p>
+    <p class="mono hero__pos">${esc(site.name)} · ${esc(site.positioning)}</p>
     <h1 id="hero-h" class="hero__h">${esc(site.hero.headline).replace('engineering', '<em>engineering</em>')}</h1>
     <div class="hero__side">
       <p class="hero__statement">${esc(site.hero.statement)}</p>
