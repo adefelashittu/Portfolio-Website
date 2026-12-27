@@ -8,7 +8,7 @@
   "linkedin": "https://www.linkedin.com/in/adefela-shittu",
   "github": "https://github.com/adefelashittu",
   "cv": "/Resources/Adefela-Shittu-Resume.pdf",
-  "description": "Adefela Shittu is a technology professional in Lagos who builds and runs real products: co-founder and CTO of Yarnin, project head at Celebration Cooperative Society, and head of design and IT for Ini Oluwa. BSc Cybersecurity, 2025.",
+  "description": "Adefela Shittu is a cybersecurity graduate in Lagos, co-founder and CTO of Yarnin, and open to roles across software, IT, infrastructure, cloud and security.",
 
   "hero": {
     "headline": "Building, exploring and engineering technology.",
@@ -38,7 +38,7 @@
   "skills": [
     { "group": "Software engineering", "items": ["Python", "JavaScript", "HTML", "CSS", "MySQL", "Java", "C", "Full-stack web development", "Responsive interfaces", "E-commerce"] },
     { "group": "Systems and infrastructure", "items": ["Linux", "Windows", "Git", "GitHub", "Vercel", "Netlify", "DNS", "Deployment", "Technical architecture"] },
-    { "group": "Security", "items": ["Nmap", "Wireshark", "Kali Linux", "Network reconnaissance", "Audio watermarking", "Audio fingerprinting", "Identity verification", "Audit logging", "Incident reporting"] },
+    { "group": "Security", "items": ["Nmap", "Wireshark", "Kali Linux", "Network reconnaissance", "Audio watermarking", "Audio fingerprinting", "Identity verification", "Audit logging", "Incident reporting", "MITRE ATT&CK", "Windows and SSH log analysis", "Phishing email analysis"] },
     { "group": "Ways of working", "items": ["Technical leadership", "System design", "Problem-solving", "Documentation", "Client communication", "Project coordination"] }
   ],
 

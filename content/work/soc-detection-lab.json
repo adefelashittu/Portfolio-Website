@@ -6,7 +6,7 @@
   "tagline": "Detection rules tested on recordings of real attack techniques",
   "role": "Personal project",
   "org": "Python, standard library only",
-  "period": "v1.0.0",
+  "period": "v1.0.1",
   "summary": "Detection rules for Windows and SSH attacks, mapped to MITRE ATT&CK and scored on public attack recordings, with two written investigations.",
   "stack": [
     "Python",

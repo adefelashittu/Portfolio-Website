@@ -74,7 +74,7 @@
     {
       "type": "terminal",
       "label": "A real run against test services on my own machine (from the project README)",
-      "text": "$ python3 main.py 127.0.0.1 -p 1-10000 --nmap\nRecon Scan v3.0.0  |  only scan systems you are authorised to test\n[*] Target 127.0.0.1 -> 127.0.0.1\n[*] Scanning 10000 port(s) with 100 workers...\n[+] 2121  open  FTP  220 ProFTPD 1.3.8 Server ready.\n[+] 2222  open  SSH  SSH-2.0-OpenSSH_9.6\n[+] 2323  open  3d-nfsd\n[+] 8080  open  HTTP-Alt\n[*] 4 open port(s)\n[*] Running nmap -sV on open ports...\n[+] 2121  ftp  ProFTPD 1.3.8\n[+] 2222  ssh  OpenSSH 9.6 protocol 2.0\n[+] 2323  3d-nfsd\n[+] 8080  http  SimpleHTTPServer 0.6 Python 3.12.16\n[*] Report saved: reports/127.0.0.1_20261210T204054.md\n[*] JSON saved:   reports/127.0.0.1_20261210T204054.json\n[*] Finished in 163.88 s"
+      "text": "$ python3 main.py 127.0.0.1 -p 1-10000 --nmap\nRecon Scan v3.0.2  |  only scan systems you are authorised to test\n[*] Target 127.0.0.1 -> 127.0.0.1\n[*] Scanning 10000 port(s) with 100 workers...\n[+] 2121  open  FTP  220 ProFTPD 1.3.8 Server ready.\n[+] 2222  open  SSH  SSH-2.0-OpenSSH_9.6\n[+] 2323  open  3d-nfsd\n[+] 8080  open  HTTP-Alt\n[*] 4 open port(s)\n[*] Running nmap -sV on open ports...\n[+] 2121  ftp  ProFTPD 1.3.8\n[+] 2222  ssh  OpenSSH 9.6 protocol 2.0\n[+] 2323  3d-nfsd\n[+] 8080  http  SimpleHTTPServer 0.6 Python 3.12.16\n[*] Report saved: reports/127.0.0.1_20261227T022138.md\n[*] JSON saved:   reports/127.0.0.1_20261227T022138.json\n[*] Finished in 197.68 s"
     },
     {
       "type": "image",
@@ -86,7 +86,7 @@
     }
   ],
   "lessons": [
-    "Most of the time in that run is Nmap probing one silent port; without --nmap the same scan takes about 2.5 seconds.",
+    "Most of the time in that run is Nmap probing one silent port; without --nmap the same scan takes about 3.5 seconds.",
     "Labelling services from their banners is more reliable than trusting port numbers.",
     "Tests that run offline make a network tool much easier to change safely."
   ]

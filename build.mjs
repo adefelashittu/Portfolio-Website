@@ -42,7 +42,7 @@ const nav = (active) => `
   <div class="nav__in">
     <a class="nav__name" href="/">Adefela Shittu</a>
     <nav class="nav__links" aria-label="Main">
-      ${[['Work', '/#work'], ['Experience', '/#experience'], ['About', '/#about'], ['Contact', '/#contact']].map(([l, h]) => `<a href="${h}" data-section="${h.slice(2)}"${active === h.slice(2) ? ' aria-current="page"' : ''}>${l}</a>`).join('')}
+      ${[['Work', '/#work'], ['Experience', '/#experience'], ['About', '/#about'], ['Contact', '/#contact']].map(([l, h]) => `<a href="${h}" data-section="${h.slice(2)}"${active === h.slice(2) ? ' aria-current="true"' : ''}>${l}</a>`).join('')}
     </nav>
     <a class="btn btn--small nav__cv" href="${site.cv}" download>Download CV</a>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu"><span class="sr-only">Menu</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
@@ -63,7 +63,7 @@ const footer = () => `
   </div>
 </footer>`;
 
-function page({ path, title, description, body, active = '', jsonld = [] }) {
+function page({ path, title, description, body, active = '', jsonld = [], noindex = false }) {
   const url = site.url + path;
   return `<!doctype html>
 <html lang="en-GB">
@@ -72,7 +72,7 @@ function page({ path, title, description, body, active = '', jsonld = [] }) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
-<link rel="canonical" href="${url}">
+${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${url}">`}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Adefela Shittu">
 <meta property="og:title" content="${esc(title)}">
@@ -80,9 +80,12 @@ function page({ path, title, description, body, active = '', jsonld = [] }) {
 <meta property="og:url" content="${url}">
 <meta property="og:image" content="${site.url}/og.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Adefela Shittu, Lagos, Nigeria. Building, exploring and engineering technology.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f3eee5">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
@@ -181,7 +184,7 @@ const home = page({
     <div class="lab" id="lab">
       <div class="lab__head reveal">
         <h3>Security and side projects</h3>
-        <p>My academic foundation, put into practice: tools and simulations I built to understand how systems are attacked and defended, plus smaller builds that keep my engineering sharp.</p>
+        <p>Tools and simulations I built to understand how systems are attacked and defended, plus smaller builds that keep my engineering sharp.</p>
       </div>
       <div class="lab__grid">${lab.map(labItem).join('')}</div>
     </div>
@@ -223,14 +226,14 @@ const home = page({
 
 <section class="sec sec--line" id="interests" aria-labelledby="int-h">
   <div class="wrap">
-    ${sectionHead('04', 'Areas of interest', 'Where I’m exploring and growing', 'Fields I work in or want to go deeper into. These are directions, not claims of expertise.').replace('<h2>', '<h2 id="int-h">')}
+    ${sectionHead('04', 'Areas of interest', 'Where I’m exploring and growing', 'Fields I work in or want to go deeper into.').replace('<h2>', '<h2 id="int-h">')}
     <ul class="interests reveal">${site.interests.map((x, i) => `<li><span class="mono">${pad(i + 1)}</span><h3>${esc(x.name)}</h3><p>${esc(x.note)}</p></li>`).join('')}</ul>
   </div>
 </section>
 
 <section class="sec sec--tint" id="skills" aria-labelledby="skills-h">
   <div class="wrap">
-    ${sectionHead('05', 'Technical expertise', 'Tools and skills I use', 'Grouped by what they’re for. No percentages: the projects above show how I use them.').replace('<h2>', '<h2 id="skills-h">')}
+    ${sectionHead('05', 'Technical expertise', 'Tools and skills I use', 'The projects above show how I use them.').replace('<h2>', '<h2 id="skills-h">')}
     <div class="skills reveal">${site.skills.map(g => `<div class="skills__group"><h3>${esc(g.group)}</h3><ul>${g.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul></div>`).join('')}</div>
   </div>
 </section>
@@ -332,7 +335,7 @@ ${contactBlock()}`,
 }
 
 const notFound = page({
-  path: '/404.html', title: 'Page not found · Adefela Shittu', description: 'This page does not exist.',
+  path: '/404.html', title: 'Page not found · Adefela Shittu', description: 'This page does not exist.', noindex: true,
   body: `<section class="hero hero--404"><div class="wrap"><p class="mono hero__pos">404</p><h1 class="hero__h">This page doesn’t exist.</h1><p class="hero__statement">It may have moved when the site was rebuilt.</p><div class="hero__actions"><a class="btn" href="/">Go to the homepage${arrow}</a><a class="btn btn--ghost" href="${site.cv}" download>Download CV</a></div></div></section>`,
 });
 

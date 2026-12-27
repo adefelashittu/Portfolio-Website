@@ -25,7 +25,7 @@
   // highlight the section in view (home page only)
   const links = [...document.querySelectorAll('.nav__links a[data-section]')];
   const sections = links.map(a => document.getElementById(a.dataset.section)).filter(Boolean);
-  if (sections.length && 'IntersectionObserver' in window) {
+  if (document.getElementById('work') && 'IntersectionObserver' in window) {
     const seen = new IntersectionObserver(entries => {
       entries.forEach(en => {
         if (!en.isIntersecting) return;
